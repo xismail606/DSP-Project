@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Filter Analysis Program</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-title">🎵 Audio Filter Analysis 🎵</h1>
+            <h2 class="splash-subtitle">DSP Project</h2>
+            <h3 class="splash-team">Team 606</h3>
+            <div class="splash-loading">Loading...</div>
+            <div class="splash-progress-bar">
+                <div class="splash-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h2 class="modal-title">File Loaded Successfully</h2>
+            <button onclick="closeSuccessModal()" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Audio Filter Analysis Program 🎵</h1>
+            <p>By 606</p>
+        </div>
+
+        <div class="main-content">
+            <!-- File Upload Section -->
+            <div class="section">
+                <h2 class="section-title">📁 Load Audio File</h2>
+                <div class="file-upload" id="fileUploadZone" onclick="document.getElementById('audioFile').click()">
+                    <input type="file" id="audioFile" accept="audio/*">
+                    <div class="upload-text">🎧 Click here to upload audio file</div>
+                    <p style="color: #888;">Or drag and drop file here</p>
+                </div>
+                <div class="info-box" id="fileInfo" style="display: none;">
+                    <strong>File Information:</strong>
+                    <div id="fileDetails"></div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="section">
+                <h2 class="section-title">⚙️ Processing Settings</h2>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">
+                            Noise Level
+                            <span class="value-display" id="noiseValue">0.05</span>
+                        </label>
+                        <input type="range" id="noiseLevel" min="0" max="0.5" step="0.01" value="0.05">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            Digital Cutoff Frequency (Hz)
+                            <span class="value-display" id="cutoffValue">5000</span>
+                        </label>
+                        <input type="range" id="cutoffFreq" min="500" max="15000" step="500" value="5000">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            Filter Order
+                            <span class="value-display" id="orderValue">5</span>
+                        </label>
+                        <input type="range" id="filterOrder" min="1" max="10" step="1" value="5">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="button" id="processBtn" disabled>🔧 Process Audio</button>
+                    <button class="button" id="generateToneBtn">🎹 Generate Test Tone</button>
+                    <button class="button" id="resetBtn">🔄 Reset</button>
+                </div>
+
+                <div class="loading-indicator" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Processing audio...</p>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="section" id="statsSection" style="display: none;">
+                <h2 class="section-title">📊 Statistics</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="snrValue">--</div>
+                        <div class="stat-label">Signal-to-Noise Ratio (dB)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="durationValue">--</div>
+                        <div class="stat-label">Duration (seconds)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="samplesValue">--</div>
+                        <div class="stat-label">Number of Samples</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="section" id="chartsSection" style="display: none;">
+                <h2 class="section-title">📈 Spectral Analysis</h2>
+                <div class="canvas-container">
+                    <canvas id="spectrumChart"></canvas>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="waveformChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Audio Playback Section -->
+            <div class="section" id="audioSection" style="display: none;">
+                <h2 class="section-title">🔊 Audio Playback</h2>
+                <div class="audio-player">
+                    <strong>Original Audio:</strong>
+                    <audio id="originalAudio" controls></audio>
+                </div>
+                <div class="audio-player">
+                    <strong>Noisy Audio:</strong>
+                    <audio id="noisyAudio" controls></audio>
+                </div>
+                <div class="audio-player">
+                    <strong>Filtered Audio:</strong>
+                    <audio id="filteredAudio" controls></audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
